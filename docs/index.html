@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LingoCap - Master Languages with Subtitles</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --accent: #ec4899;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-light: #f8fafc;
+            --text-dim: #94a3b8;
+            --gradient: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20%;
+            left: -10%;
+            width: 50%;
+            height: 50%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(80px);
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -20%;
+            right: -10%;
+            width: 50%;
+            height: 50%;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.15) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(80px);
+        }
+
+        header {
+            text-align: center;
+            padding: 5rem 1rem 3rem;
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin: 0;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-dim);
+            margin-top: 1rem;
+            font-weight: 300;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto 4rem;
+            padding: 0 1.5rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-top: 0;
+            margin-bottom: 1rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feature-icon {
+            color: var(--accent);
+        }
+
+        ul,
+        ol {
+            padding-left: 1.5rem;
+            color: var(--text-dim);
+        }
+
+        li {
+            margin-bottom: 0.8rem;
+        }
+
+        strong {
+            color: var(--text-light);
+        }
+
+        code {
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--accent);
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 0.9em;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(236, 72, 153, 0.5);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 4rem;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .hero-sticker {
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+            display: inline-block;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Steps Styling */
+        .steps-list {
+            list-style: none;
+            padding: 0;
+            counter-reset: step-counter;
+        }
+
+        .steps-list li {
+            position: relative;
+            padding-left: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .steps-list li::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="hero-sticker">✨ Now with Direct Dictionary Access</div>
+        <h1>LingoCap</h1>
+        <div class="subtitle">Turn any YouTube video into an interactive language lesson.</div>
+
+        <div class="btn-container">
+            <a href="#install" class="download-btn">Get Started</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="grid">
+            <div class="card">
+                <h2><span class="feature-icon">📺</span> Smart Extraction</h2>
+                <p>LingoCap automatically detects subtitles on YouTube and overlays them with an interactive layer,
+                    seamlessly integrated with the video player.</p>
+            </div>
+            <div class="card">
+                <h2><span class="feature-icon">📖</span> Instant Definitions</h2>
+                <p>Click any word to instantly open it in Google Dictionary/Translate. No more copy-pasting or pausing
+                    to type words into a separate app.</p>
+            </div>
+            <div class="card">
+                <h2><span class="feature-icon">🗣️</span> Native Pronunciation</h2>
+                <p>Listen to crystal-clear pronunciations in English, Italian, Portuguese, and dozens of other languages
+                    via the dictionary integration.</p>
+            </div>
+        </div>
+
+        <div class="card" id="install">
+            <h2 style="font-size: 2rem; margin-bottom: 2rem; text-align: center; display: block;">🛠️ Installation Guide
+            </h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: var(--text-dim);">LingoCap is currently in
+                Developer Preview. Install it manually in seconds.</p>
+
+            <ol class="steps-list">
+                <li>
+                    <strong>Download the Source</strong><br>
+                    Clone the repository or download the source files to a folder on your computer.<br>
+                    <code>git clone https://github.com/user/lingocap.git</code>
+                </li>
+                <li>
+                    <strong>Open Chrome Extensions</strong><br>
+                    Type <code>chrome://extensions</code> in your address bar and press Enter.
+                </li>
+                <li>
+                    <strong>Enable Developer Mode</strong><br>
+                    Toggle the switch in the top-right corner labeled "Developer mode".
+                </li>
+                <li>
+                    <strong>Load Unpacked</strong><br>
+                    Click the "Load unpacked" button (top-left) and select the <code>Chrome browser add-on</code> folder
+                    containing <code>manifest.json</code>.
+                </li>
+                <li>
+                    <strong>You're Ready!</strong><br>
+                    Open any YouTube video with interaction allowed. Subtitles will be interactive automatically.
+                </li>
+            </ol>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 LingoCap Project. Built with 💜 by Antigravity.</p>
+    </footer>
+
+</body>
+
+</html>

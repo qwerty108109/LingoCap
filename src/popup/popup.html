@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LingoCap</title>
+  <style>
+    :root {
+      --primary-color: #4da6ff;
+      --secondary-color: #2c3e50;
+      --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --card-bg: rgba(255, 255, 255, 0.95);
+    }
+
+    body {
+      width: 320px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: var(--bg-gradient);
+      color: var(--secondary-color);
+      min-height: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      background: var(--card-bg);
+      width: 90%;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      backdrop-filter: blur(4px);
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin: 0 0 5px 0;
+      color: #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: #777;
+      margin-bottom: 25px;
+    }
+
+    .control-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #555;
+    }
+
+    select,
+    button {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    select:focus,
+    button:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 2px rgba(77, 166, 255, 0.2);
+    }
+
+    button {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      box-shadow: 0 4px 6px rgba(77, 166, 255, 0.3);
+    }
+
+    button:hover {
+      background: #3d8bdb;
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .status {
+      margin-top: 15px;
+      font-size: 0.85rem;
+      color: #666;
+      height: 20px;
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 0.75rem;
+      color: #888;
+      border-top: 1px solid #eee;
+      padding-top: 10px;
+    }
+
+    /* Logo Image */
+    .logo-img {
+      width: 48px;
+      height: 48px;
+      vertical-align: middle;
+      border-radius: 8px;
+      /* Optional: slight rounding if desired, though logo is png */
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1><img src="../../assets/logo.png" alt="Logo" class="logo-img"> LingoCap</h1>
+    <div class="subtitle">Interactive Subtitle Dictionary</div>
+
+    <div class="control-group">
+      <label for="dictionarySelect">Dictionary for Clicks</label>
+      <select id="dictionarySelect">
+        <option value="google">Google Translate</option>
+        <option value="cambridge">Cambridge Dictionary</option>
+        <option value="oxford">Oxford Learner's</option>
+        <option value="merriam">Merriam-Webster</option>
+        <option value="dictionary_com">Dictionary.com</option>
+        <option value="collins">Collins Dictionary</option>
+      </select>
+    </div>
+
+    <!-- 
+      We can keep the toggle button if it was functional, 
+      or just focus on the dictionary setting as implied by the request. 
+      The previous code had a "Enable" button. I'll keep a primary action button.
+    -->
+    <!-- <button id="toggleBtn">Start Subtitle Capture</button> -->
+    <div class="control-group">
+      <label for="textSize">Text Size (px)</label>
+      <input type="range" id="textSize" min="12" max="48" value="24"
+        oninput="this.nextElementSibling.value = this.value">
+      <output>24</output>
+    </div>
+
+    <div class="control-group">
+      <label for="fontSelect">Font Family</label>
+      <select id="fontSelect">
+        <option value="Arial, sans-serif">Arial (Default)</option>
+        <option value="'Roboto', sans-serif">Roboto</option>
+        <option value="'Open Sans', sans-serif">Open Sans</option>
+        <option value="'Lato', sans-serif">Lato</option>
+        <option value="'Montserrat', sans-serif">Montserrat</option>
+        <option value="'Poppins', sans-serif">Poppins</option>
+        <option value="'Playfair Display', serif">Playfair Display</option>
+        <option value="'Merriweather', serif">Merriweather</option>
+        <option value="'Courier New', monospace">Courier New</option>
+      </select>
+    </div>
+
+    <button id="saveBtn">Save Settings</button>
+    <button id="restoreBtn" style="background-color: #95a5a6; margin-top: 5px;">Restore Defaults</button>
+
+    <div class="status" id="statusMessage"></div>
+
+    <div class="footer">
+      Version 1.0.5
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+
+</html>
